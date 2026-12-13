@@ -28,6 +28,9 @@ export const initialCampaignResultSeeds = [
   }
 ];
 
+export const getCampaignResultSeedFallback = () =>
+  initialCampaignResultSeeds.map(seed => ({ ...seed }));
+
 export const validateCampaignResultPayload = (payload) => {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return { error: 'Invalid campaign result data' };
