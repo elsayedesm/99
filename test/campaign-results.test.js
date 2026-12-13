@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { initialCampaignResultSeeds, validateCampaignResultPayload } from '../campaign-results.js';
+import {
+  getCampaignResultSeedFallback,
+  initialCampaignResultSeeds,
+  validateCampaignResultPayload
+} from '../campaign-results.js';
 
 test('built-in campaign result seeds use valid, existing local images', () => {
   assert.equal(initialCampaignResultSeeds.length, 3);
@@ -12,6 +16,14 @@ test('built-in campaign result seeds use valid, existing local images', () => {
     assert.equal(existsSync(resolve('public', 'seeds', filename)), true);
     assert.equal(validateCampaignResultPayload(seed).error, undefined);
   }
+});
+
+test('campaign result fallback keeps the built-in cards in a stable order', () => {
+  const fallback = getCampaignResultSeedFallback();
+  assert.deepEqual(fallback.map(seed => seed.sortOrder), [0, 1, 2]);
+
+  fallback[0].captionAr = 'Changed locally';
+  assert.notEqual(getCampaignResultSeedFallback()[0].captionAr, 'Changed locally');
 });
 
 test('normalizes campaign result text and applies the default display order', () => {
