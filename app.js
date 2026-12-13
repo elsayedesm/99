@@ -1,6 +1,7 @@
 // SHOT Marketing Agency - Master JavaScript Engine (Updated with High-End Admin Table Rows)
 
 import { initialData } from './data.js';
+import { getCampaignResultSeedFallback } from './campaign-results.js';
 
 // --- `State` Management ---
 const STORAGE_KEY = 'shot_agency_data';
@@ -37,7 +38,7 @@ let isMobileNavOpen = false;
 let isAdminAuthenticated = false;
 let activeAdminTab = 'overview';
 let isAdminMobileNavOpen = false;
-let campaignResultItems = [];
+let campaignResultItems = getCampaignResultSeedFallback();
 let campaignResultEditingId = null;
 let campaignResultImageFile = null;
 let campaignResultImagePreview = '';
@@ -193,6 +194,7 @@ async function syncCampaignResultsFromApi() {
     return true;
   } catch (error) {
     console.warn('Campaign results sync unavailable:', error.message || error);
+    campaignResultItems = getCampaignResultSeedFallback();
     return false;
   }
 }
