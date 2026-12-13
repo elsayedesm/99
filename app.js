@@ -1443,11 +1443,15 @@ function getSectionConsultationCTAHTML() {
 function getHeroHTML() {
   const isAr = lang === 'ar';
   const heroData = appData.hero[lang];
-
+const heroTitle = isAr
+    ? heroData.title.replace(/\s+/g, ' ').trim().replace(' بل نحول ', ' بل نحول\n')
+    : heroData.title;
+  const heroTitleHTML = escapeHtml(heroTitle).replace(/\n/g, '<br>');
+  
   return `
     <div class="hero-container">
       <div class="hero-badge">${heroData.badge}</div>
-      <h1 class="hero-title gradient-text">${heroData.title}</h1>
+      <h1 class="hero-title gradient-text">${heroTitleHTML}</h1>
       <p class="hero-subtitle">${heroData.subtitle}</p>
       
       <div class="hero-cta">
